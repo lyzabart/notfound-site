@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ethereal IDOL — Essence Body Skin | NOT FOUND</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #1a1512;
+            --bg-secondary: #231d19;
+            --bg-card: #2a231e;
+            --text-primary: #f5e6d3;
+            --text-secondary: #c4b5a0;
+            --text-muted: #8a7d6e;
+            --accent-gold: #d4a574;
+            --accent-rose: #c9a89a;
+            --accent-warm: #b8956a;
+            --border-subtle: rgba(212, 165, 116, 0.15);
+            --glow: rgba(212, 165, 116, 0.08);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent-gold); border-radius: 4px; }
+        nav { position: fixed; top: 0; width: 100%; padding: 1.5rem 4rem; display: flex; justify-content: space-between; align-items: center; z-index: 1000; background: linear-gradient(to bottom, rgba(26, 21, 18, 0.95), transparent); backdrop-filter: blur(10px); }
+        .logo { display: flex; flex-direction: column; align-items: flex-start; }
+        .logo-main { font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 1.4rem; letter-spacing: 0.3em; color: var(--text-primary); text-transform: uppercase; }
+        .logo-sub { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 0.65rem; letter-spacing: 0.5em; color: var(--accent-gold); text-transform: uppercase; margin-top: 0.15rem; }
+        .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+        .nav-links a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 400; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s ease; position: relative; }
+        .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px; background: var(--accent-gold); transition: width 0.3s ease; }
+        .nav-links a:hover { color: var(--accent-gold); }
+        .nav-links a:hover::after { width: 100%; }
+        .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; padding: 6rem 2rem 4rem; background: radial-gradient(ellipse at center, rgba(42, 35, 30, 0.8) 0%, var(--bg-primary) 70%); }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="%23d4a574" opacity="0.3"/></svg>'); background-size: 50px 50px; opacity: 0.3; animation: sparkle 8s linear infinite; }
+        @keyframes sparkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+        .hero-content { max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+        .hero-image-container { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px var(--glow); }
+        .hero-image { width: 100%; height: auto; display: block; transition: transform 0.6s ease; }
+        .hero-image-container:hover .hero-image { transform: scale(1.02); }
+        .hero-image-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 40%; background: linear-gradient(to top, rgba(26, 21, 18, 0.8), transparent); }
+        .hero-text { padding: 2rem 0; }
+        .brand-tag { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 0.75rem; letter-spacing: 0.4em; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 1rem; }
+        .brand-tag::before { content: ''; width: 40px; height: 1px; background: var(--accent-gold); }
+        .hero-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(3rem, 6vw, 5rem); line-height: 1.1; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .hero-title span { font-style: italic; color: var(--accent-gold); }
+        .hero-subtitle { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1.2rem, 2vw, 1.8rem); color: var(--text-secondary); margin-bottom: 2rem; letter-spacing: 0.05em; }
+        .hero-description { font-weight: 300; font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 2.5rem; max-width: 90%; }
+        .body-badges { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+        .body-badge { padding: 0.6rem 1.2rem; background: rgba(212, 165, 116, 0.1); border: 1px solid var(--border-subtle); border-radius: 30px; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; color: var(--accent-gold); text-transform: uppercase; transition: all 0.3s ease; }
+        .body-badge:hover { background: rgba(212, 165, 116, 0.2); transform: translateY(-2px); }
+        .cta-button { display: inline-flex; align-items: center; gap: 0.8rem; padding: 1rem 2.5rem; background: linear-gradient(135deg, var(--accent-gold), var(--accent-warm)); color: var(--bg-primary); text-decoration: none; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 50px; transition: all 0.4s ease; box-shadow: 0 10px 30px rgba(212, 165, 116, 0.3); }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(212, 165, 116, 0.4); }
+        .features { padding: 6rem 2rem; background: var(--bg-secondary); position: relative; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-tag { font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 0.75rem; letter-spacing: 0.4em; color: var(--accent-gold); text-transform: uppercase; margin-bottom: 1rem; }
+        .section-title { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(2rem, 4vw, 3.5rem); color: var(--text-primary); }
+        .features-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .feature-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2.5rem; transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .feature-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease; }
+        .feature-card:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); border-color: rgba(212, 165, 116, 0.3); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon { width: 50px; height: 50px; background: rgba(212, 165, 116, 0.1); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.5rem; font-size: 1.5rem; }
+        .feature-title { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.4rem; color: var(--text-primary); margin-bottom: 0.8rem; }
+        .feature-desc { font-weight: 300; font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+        .includes { padding: 6rem 2rem; background: var(--bg-primary); }
+        .includes-grid { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; }
+        .include-item { display: flex; align-items: flex-start; gap: 1.5rem; padding: 2rem; background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border-subtle); transition: all 0.3s ease; }
+        .include-item:hover { border-color: rgba(212, 165, 116, 0.3); transform: translateX(5px); }
+        .include-number { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.5rem; color: var(--accent-gold); opacity: 0.6; line-height: 1; }
+        .include-content h3 { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.3rem; color: var(--text-primary); margin-bottom: 0.5rem; }
+        .include-content p { font-weight: 300; font-size: 0.9rem; color: var(--text-muted); }
+        .skin-tones { padding: 6rem 2rem; background: var(--bg-secondary); position: relative; }
+        .tones-container { max-width: 1200px; margin: 0 auto; }
+        .tones-image { width: 100%; max-width: 900px; margin: 0 auto 3rem; display: block; border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4); }
+        .tones-info { text-align: center; max-width: 700px; margin: 0 auto; }
+        .tones-info p { font-weight: 300; font-size: 1.1rem; color: var(--text-secondary); line-height: 1.8; }
+        .tone-count { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.5rem; padding: 0.8rem 1.5rem; background: rgba(212, 165, 116, 0.1); border-radius: 30px; border: 1px solid var(--border-subtle); }
+        .tone-count span { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.5rem; color: var(--accent-gold); }
+        .tone-count small { font-weight: 300; font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+        .visit-store { padding: 5rem 2rem; background: var(--bg-primary); text-align: center; position: relative; }
+        .visit-store::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent-gold), transparent); }
+        .store-link-wrapper { max-width: 600px; margin: 0 auto; }
+        .store-link-wrapper .section-tag { margin-bottom: 1.5rem; }
+        .store-link-wrapper h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--text-primary); margin-bottom: 1rem; }
+        .store-link-wrapper p { font-weight: 300; font-size: 1rem; color: var(--text-muted); margin-bottom: 2.5rem; line-height: 1.7; }
+        .store-button { display: inline-flex; align-items: center; gap: 1rem; padding: 1.2rem 3rem; background: transparent; color: var(--accent-gold); text-decoration: none; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.2em; text-transform: uppercase; border-radius: 50px; border: 1.5px solid var(--accent-gold); transition: all 0.4s ease; position: relative; overflow: hidden; }
+        .store-button::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(212, 165, 116, 0.2), transparent); transition: left 0.6s ease; }
+        .store-button:hover::before { left: 100%; }
+        .store-button:hover { background: rgba(212, 165, 116, 0.1); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(212, 165, 116, 0.15); }
+        .store-button svg { transition: transform 0.3s ease; }
+        .store-button:hover svg { transform: translateX(4px); }
+        .store-address { margin-top: 1.5rem; font-family: 'Montserrat', sans-serif; font-weight: 300; font-size: 0.8rem; color: var(--text-muted); letter-spacing: 0.05em; }
+        .social-section { padding: 4rem 2rem; background: var(--bg-secondary); text-align: center; }
+        .social-section .section-tag { margin-bottom: 2rem; }
+        .social-buttons { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; max-width: 700px; margin: 0 auto; }
+        .social-button { display: inline-flex; align-items: center; gap: 0.8rem; padding: 1rem 2rem; background: var(--bg-card); color: var(--text-secondary); text-decoration: none; font-weight: 500; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 50px; border: 1px solid var(--border-subtle); transition: all 0.4s ease; }
+        .social-button:hover { border-color: var(--accent-gold); color: var(--accent-gold); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); }
+        .social-button svg { width: 18px; height: 18px; }
+        footer { padding: 4rem 2rem; background: var(--bg-primary); border-top: 1px solid var(--border-subtle); text-align: center; }
+        .footer-logo { margin-bottom: 1.5rem; }
+        .footer-logo .logo-main { font-size: 1.2rem; }
+        .footer-logo .logo-sub { font-size: 0.6rem; }
+        .footer-text { font-weight: 300; font-size: 0.85rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem; line-height: 1.7; }
+        .footer-divider { width: 60px; height: 1px; background: var(--accent-gold); margin: 0 auto 2rem; opacity: 0.5; }
+        .copyright { font-weight: 300; font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.1em; }
+        @media (max-width: 968px) { .hero-content { grid-template-columns: 1fr; text-align: center; } .hero-text { order: 2; } .hero-image-container { order: 1; max-width: 500px; margin: 0 auto; } .hero-description { max-width: 100%; } .body-badges { justify-content: center; } .includes-grid { grid-template-columns: 1fr; } nav { padding: 1rem 2rem; } .nav-links { display: none; } .social-buttons { flex-direction: column; align-items: center; } }
+        @media (max-width: 600px) { .features-grid { grid-template-columns: 1fr; } .hero { padding: 5rem 1.5rem 3rem; } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-in { animation: fadeInUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            <span class="logo-main">NOT FOUND</span>
+            <span class="logo-sub">Find Yourself</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#includes">Includes</a></li>
+            <li><a href="#tones">Skin Tones</a></li>
+            <li><a href="#store">Visit Store</a></li>
+        </ul>
+    </nav>
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="brand-tag animate-in">Ethereal Collection</div>
+                <h1 class="hero-title animate-in delay-1">IDOL<br><span>Essence</span> Body Skin</h1>
+                <p class="hero-subtitle animate-in delay-2">Soft Perfection. Glowing Highlights. Sculpted Silhouette.</p>
+                <p class="hero-description animate-in delay-2">Step into your spotlight with IDOL, a body skin crafted to capture soft perfection, glowing highlights, and a truly sculpted silhouette. With a luminous finish and delicately blended shading, IDOL enhances every curve with a smooth, almost airbrushed effect &mdash; giving you that polished, "idol-like" presence from every angle.</p>
+                <div class="body-badges animate-in delay-3">
+                    <span class="body-badge">Legacy</span>
+                    <span class="body-badge">Maitreya X</span>
+                    <span class="body-badge">Reborn</span>
+                </div>
+                <a href="#store" class="cta-button animate-in delay-4">Visit Mainstore <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 8V17H8"/></svg></a>
+            </div>
+            <div class="hero-image-container animate-in delay-2">
+                <img src="hero.jpg.jpg" alt="Ethereal IDOL Body Skin" class="hero-image">
+                <div class="hero-image-overlay"></div>
+            </div>
+        </div>
+    </section>
+    <section class="features" id="features">
+        <div class="section-header">
+            <p class="section-tag">What Makes IDOL Special</p>
+            <h2 class="section-title">Premium Features</h2>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">&#10022;</div>
+                <h3 class="feature-title">Vagina Cover &amp; Add-on</h3>
+                <p class="feature-desc">Complete styling control with customizable coverage options for versatile looks.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#9673;</div>
+                <h3 class="feature-title">Alternate Navel Option</h3>
+                <p class="feature-desc">Switch between navel styles to perfectly match your personal aesthetic and outfit choices.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#9830;</div>
+                <h3 class="feature-title">Multiple Cleavage Options</h3>
+                <p class="feature-desc">Pushup Cleavage Addon and Saggy Cleavage Addon for different fits and styling preferences.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#8779;</div>
+                <h3 class="feature-title">Soft Thigh Folds</h3>
+                <p class="feature-desc">Realistic depth and natural contouring that brings authentic dimension to your silhouette.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#9671;</div>
+                <h3 class="feature-title">V Bone Add-on</h3>
+                <p class="feature-desc">Enhanced contour definition for a more sculpted, refined body structure.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">&#10023;</div>
+                <h3 class="feature-title">Sweet Knees Addon</h3>
+                <p class="feature-desc">Delicate knee detailing that adds a touch of softness and realism to every pose.</p>
+            </div>
+        </div>
+    </section>
+    <section class="includes" id="includes">
+        <div class="section-header">
+            <p class="section-tag">What's Inside</p>
+            <h2 class="section-title">Package Includes</h2>
+        </div>
+        <div class="includes-grid">
+            <div class="include-item">
+                <span class="include-number">01</span>
+                <div class="include-content">
+                    <h3>2 Body Types</h3>
+                    <p>Slim &amp; Curvy variants to match your desired silhouette, as showcased in the preview imagery.</p>
+                </div>
+            </div>
+            <div class="include-item">
+                <span class="include-number">02</span>
+                <div class="include-content">
+                    <h3>20 Skin Tones</h3>
+                    <p>Smooth, luminous blending across a comprehensive range from light to dark complexions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="skin-tones" id="tones">
+        <div class="section-header">
+            <p class="section-tag">Complete Spectrum</p>
+            <h2 class="section-title">Skin Tone Palettes</h2>
+        </div>
+        <div class="tones-container">
+            <img src="paleta.jpg.jpg" alt="Ethereal Skin Tones Color Palette" class="tones-image">
+            <div class="tones-info">
+                <p>Designed to feel both natural and refined, the skin features subtle light reflections, soft body definition, and a clean, elegant finish that pairs effortlessly with any look. Each tone is carefully calibrated for smooth, luminous blending.</p>
+                <div class="tone-count"><span>20</span><small>Curated Skin Tones</small></div>
+            </div>
+        </div>
+    </section>
+    <section class="visit-store" id="store">
+        <div class="store-link-wrapper">
+            <p class="section-tag">Ready to Transform?</p>
+            <h2>Visit the NOT FOUND Mainstore</h2>
+            <p>See the IDOL skin in-world and find your perfect tone. Click below to teleport directly to the store location in Second Life.</p>
+            <a href="https://maps.secondlife.com/secondlife/Not%20Found%20Mainstore/164/151/2403" target="_blank" rel="noopener noreferrer" class="store-button">Teleport to Mainstore <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+            <p class="store-address">Not Found Mainstore &mdash; Second Life</p>
+        </div>
+    </section>
+    <section class="social-section">
+        <p class="section-tag">Stay Connected</p>
+        <div class="social-buttons">
+            <a href="https://www.flickr.com/photos/lyza_b/" target="_blank" rel="noopener noreferrer" class="social-button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.334 6.029C5.334 3.684 7.344 1.784 9.83 1.784c2.488 0 4.496 1.9 4.496 4.245 0 2.345-2.008 4.245-4.496 4.245-2.486 0-4.496-1.9-4.496-4.245zm9.488 0c0-2.345 2.008-4.245 4.496-4.245 2.486 0 4.496 1.9 4.496 4.245 0 2.345-2.01 4.245-4.496 4.245-2.488 0-4.496-1.9-4.496-4.245zM0 15.428c0-2.345 2.008-4.245 4.496-4.245 2.486 0 4.496 1.9 4.496 4.245 0 2.345-2.01 4.245-4.496 4.245C2.008 19.673 0 17.773 0 15.428zm9.83 0c0-2.345 2.008-4.245 4.496-4.245 2.486 0 4.496 1.9 4.496 4.245 0 2.345-2.008 4.245-4.496 4.245-2.488 0-4.496-1.9-4.496-4.245z"/></svg>
+                Flickr
+            </a>
+            <a href="https://lyzab.blogspot.com/" target="_blank" rel="noopener noreferrer" class="social-button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 10.8c-.7.1-1.3.6-1.3 1.4v5.5c0 .8.6 1.4 1.3 1.4h4.8c.7 0 1.3-.6 1.3-1.4v-5.5c0-.8-.6-1.3-1.3-1.4h-4.8zm-7.3 0c-.7.1-1.3.6-1.3 1.4v5.5c0 .8.6 1.4 1.3 1.4h4.8c.7 0 1.3-.6 1.3-1.4v-5.5c0-.8-.6-1.3-1.3-1.4H5.2zm7.3-7.2c-.7.1-1.3.6-1.3 1.4v5.5c0 .8.6 1.4 1.3 1.4h4.8c.7 0 1.3-.6 1.3-1.4V5c0-.8-.6-1.3-1.3-1.4h-4.8zm-7.3 0C4.5 3.7 3.9 4.2 3.9 5v5.5c0 .8.6 1.4 1.3 1.4h4.8c.7 0 1.3-.6 1.3-1.4V5c0-.8-.6-1.3-1.3-1.4H5.2z"/></svg>
+                Blog
+            </a>
+            <a href="https://www.facebook.com/LyzamiBart" target="_blank" rel="noopener noreferrer" class="social-button">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                Facebook
+            </a>
+        </div>
+    </section>
+    <footer>
+        <div class="footer-logo">
+            <div class="logo">
+                <span class="logo-main">NOT FOUND</span>
+                <span class="logo-sub">Find Yourself</span>
+            </div>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-text">Ethereal IDOL &mdash; Essence Body Skin<br>Crafted with precision for Legacy, Maitreya X, and Reborn bodies.</p>
+        <p class="copyright">&copy; 2026 Lyza B. All rights reserved.</p>
+    </footer>
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            });
+        });
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) { entry.target.style.opacity = '1'; entry.target.style.transform = 'translateY(0)'; }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        document.querySelectorAll('.feature-card, .include-item').forEach(el => {
+            el.style.opacity = '0'; el.style.transform = 'translateY(20px)'; el.style.transition = 'opacity 0.6s ease, transform 0.6s ease'; observer.observe(el);
+        });
+    </script>
+</body>
+</html>
